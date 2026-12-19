@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubh Vivah | Aarav & Ananya</title>
+    
+    <!-- Google Fonts: Cinzel (Royal Headings), Great Vibes (Couple Names), Poppins (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#5C0A1B',
+                            light: '#7B1126',
+                            dark: '#3D0510',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F5D77F',
+                            dark: '#AA821E',
+                        },
+                        ivory: {
+                            DEFAULT: '#FFFBF0',
+                            dark: '#F7EFE0',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        vibes: ['Great Vibes', 'cursive'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations, Mandala Watermarks & Royal Aesthetics -->
+    <style>
+        body {
+            background-color: #FFFBF0;
+            color: #3D0510;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Mandala Background Pattern */
+        .mandala-bg {
+            background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+        }
+
+        /* Gold Metallic Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #F5D77F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Royal Card Glow on Hover */
+        .royal-card-hover {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+        .royal-card-hover:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 40px -12px rgba(92, 10, 27, 0.25), 0 0 20px rgba(212, 175, 55, 0.35);
+            border-color: #D4AF37;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .reveal-up {
+            transform: translateY(40px);
+        }
+        .reveal-left {
+            transform: translateX(-40px);
+        }
+        .reveal-right {
+            transform: translateX(40px);
+        }
+        .reveal-zoom {
+            transform: scale(0.92);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* Floating Petals & Sparkles Animation */
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) translateX(40px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .petal {
+            position: absolute;
+            top: -10%;
+            pointer-events: none;
+            animation: floatDown linear infinite;
+            z-index: 5;
+        }
+
+        /* Slow Rotating Mandala */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spinSlow 45s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBF0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7B1126;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-maroon selection:text-gold-light">
+
+    <!-- ==================== 1. STICKY GLASSMORPHIC NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-maroon/80 backdrop-blur-md border-b border-gold/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <span class="font-vibes text-3xl md:text-4xl text-gold-gradient tracking-wide group-hover:scale-105 transition-transform">A &amp; A</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#home" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Home</a>
+                    <a href="#couple" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Couple</a>
+                    <a href="#videos" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Videos</a>
+                    <a href="#events" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Events</a>
+                    <a href="#gallery" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Gallery</a>
+                    <a href="#venue" class="text-ivory/90 hover:text-gold-light text-sm font-medium tracking-wider uppercase transition-colors">Venue</a>
+                    <a href="#rsvp" class="px-5 py-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-dark font-semibold text-sm tracking-wider uppercase shadow-md hover:scale-105 transition-transform">RSVP</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gold-light hover:bg-maroon-light/60 focus:outline-none">
+                    <svg id="menu-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-maroon-dark/95 backdrop-blur-lg border-t border-gold/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Home</a>
+            <a href="#couple" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Couple</a>
+            <a href="#videos" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Videos</a>
+            <a href="#events" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Events</a>
+            <a href="#gallery" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Gallery</a>
+            <a href="#venue" class="mobile-link block px-4 py-2.5 rounded-lg text-ivory hover:bg-maroon-light hover:text-gold-light text-sm uppercase tracking-wider">Venue</a>
+            <a href="#rsvp" class="mobile-link block px-4 py-2.5 rounded-lg bg-gradient-to-r from-gold-dark to-gold-light text-maroon-dark font-semibold text-center text-sm uppercase tracking-wider mt-2">RSVP &amp; Wishes</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden bg-gradient-to-b from-maroon-dark via-maroon to-maroon-light text-ivory">
+        
+        <!-- Rotating Background Mandala Watermark -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10 overflow-hidden">
+            <svg class="w-[650px] h-[650px] md:w-[900px] md:h-[900px] text-gold spin-slow" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
+                <circle cx="100" cy="100" r="95" stroke-dasharray="4 4"/>
+                <circle cx="100" cy="100" r="80"/>
+                <circle cx="100" cy="100" r="60" stroke-dasharray="2 3"/>
+                <circle cx="100" cy="100" r="40"/>
+                <g transform="translate(100,100)">
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(0)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(30)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(60)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(90)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(120)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(150)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(180)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(210)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(240)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(270)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(300)"/>
+                    <path d="M0,-90 Q15,-50 0,0 Q-15,-50 0,-90 Z" transform="rotate(330)"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Floating Petals & Golden Sparkles Container (Populated via JS) -->
+        <div id="petals-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- Decorative Royal Frame Border -->
+        <div class="relative z-10 max-w-4xl w-full mx-auto text-center border border-gold/40 rounded-3xl p-6 sm:p-10 md:p-14 bg-maroon-dark/45 backdrop-blur-sm shadow-2xl">
+            
+            <!-- Graceful Lord Ganesha SVG Emblem -->
+            <div class="flex flex-col items-center mb-4">
+                <svg class="w-16 h-16 md:w-20 md:h-20 text-gold-light drop-shadow-[0_0_12px_rgba(245,215,127,0.6)] mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Mukut (Crown) -->
+                    <path d="M40 24 L50 10 L60 24 Z" fill="rgba(212,175,55,0.25)"/>
+                    <path d="M35 28 Q50 20 65 28"/>
+                    <!-- Tilak -->
+                    <path d="M48 33 L50 38 L52 33"/>
+                    <!-- Ears -->
+                    <path d="M34 36 C20 34, 18 54, 30 58"/>
+                    <path d="M66 36 C80 34, 82 54, 70 58"/>
+                    <!-- Head & Trunk -->
+                    <path d="M36 32 C36 24, 64 24, 64 32 C64 44, 58 50, 54 55 C50 60, 52 70, 60 72 C65 73, 66 67, 61 66"/>
+                    <path d="M42 46 C42 56, 40 66, 46 74 C52 82, 66 80, 68 72"/>
+                    <!-- Eyes -->
+                    <circle cx="43" cy="40" r="1.5" fill="currentColor"/>
+                    <circle cx="57" cy="40" r="1.5" fill="currentColor"/>
+                    <!-- Halo -->
+                    <circle cx="50" cy="48" r="42" stroke-dasharray="3 4" stroke-width="1" opacity="0.5"/>
+                </svg>
+                <p class="font-cinzel text-xs sm:text-sm md:text-base tracking-[0.25em] text-gold-light uppercase font-semibold">
+                    || Shri Ganeshay Namah ||
+                </p>
+            </div>
+
+            <!-- Shubh Vivah Badge -->
+            <div class="inline-block px-5 py-1.5 rounded-full border border-gold/60 bg-maroon/70 text-gold-light font-cinzel text-xs sm:text-sm tracking-[0.3em] uppercase mb-5 shadow-inner">
+                Shubh Vivah
+            </div>
+
+            <!-- Couple Names -->
+            <h1 class="font-vibes text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-gold-gradient drop-shadow-lg py-2 leading-tight">
+                Aarav <span class="text-4xl sm:text-5xl md:text-6xl align-middle text-ivory/90">&amp;</span> Ananya
+            </h1>
+
+            <!-- Invitation Subtitle -->
+            <p class="text-ivory/85 text-sm sm:text-base md:text-lg max-w-xl mx-auto mt-3 mb-6 font-light leading-relaxed">
+                With the blessings of our elders and the Almighty, we joyfully invite you to celebrate the auspicious union of our hearts.
+            </p>
+
+            <!-- Ornate Gold Divider -->
+            <div class="flex items-center justify-center space-x-3 my-6">
+                <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+                <span class="text-gold text-lg">❖</span>
+                <span class="font-cinzel text-base sm:text-xl md:text-2xl text-gold-light font-bold tracking-widest">
+                    14 FEBRUARY 2027
+                </span>
+                <span class="text-gold text-lg">❖</span>
+                <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <p class="text-ivory/80 text-xs sm:text-sm tracking-widest uppercase mb-8">
+                The Royal Rajwada Palace • Jaipur, Rajasthan
+            </p>
+
+            <!-- Real-time Countdown Timer -->
+            <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto mb-8">
+                <div class="bg-maroon/80 border border-gold/40 rounded-2xl p-3 sm:p-4 shadow-lg">
+                    <div id="cd-days" class="font-cinzel text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/75 mt-1">Days</div>
+                </div>
+                <div class="bg-maroon/80 border border-gold/40 rounded-2xl p-3 sm:p-4 shadow-lg">
+                    <div id="cd-hours" class="font-cinzel text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/75 mt-1">Hours</div>
+                </div>
+                <div class="bg-maroon/80 border border-gold/40 rounded-2xl p-3 sm:p-4 shadow-lg">
+                    <div id="cd-mins" class="font-cinzel text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/75 mt-1">Mins</div>
+                </div>
+                <div class="bg-maroon/80 border border-gold/40 rounded-2xl p-3 sm:p-4 shadow-lg">
+                    <div id="cd-secs" class="font-cinzel text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/75 mt-1">Secs</div>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#events" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-dark font-semibold tracking-wider uppercase text-sm shadow-xl hover:scale-105 transition-transform">
+                    View Shubh Karyakram
+                </a>
+                <a href="#rsvp" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-gold text-gold-light hover:bg-gold/15 font-semibold tracking-wider uppercase text-sm transition-all hover:scale-105">
+                    Send Your Blessings
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. COUPLE & FAMILY SECTION ==================== -->
+    <section id="couple" class="py-20 md:py-28 px-4 mandala-bg relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal reveal-up">
+                <p class="font-cinzel text-gold-dark text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Two Souls, One Destiny</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-maroon">The Groom &amp; Bride</h2>
+                <div class="flex items-center justify-center space-x-3 mt-4">
+                    <span class="h-[1px] w-16 bg-gold"></span>
+                    <span class="text-gold text-xl">❦</span>
+                    <span class="h-[1px] w-16 bg-gold"></span>
+                </div>
+            </div>
+
+            <!-- Side-by-side Couple Cards with Center Emblem -->
+            <div class="grid grid-cols-1 lg:grid-cols-11 gap-8 items-center">
+                
+                <!-- Groom Card -->
+                <div class="lg:col-span-5 reveal reveal-left">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-xl royal-card-hover text-center group">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-6 rounded-full p-2 border-2 border-gold/70 shadow-lg overflow-hidden">
+                            <div class="w-full h-full rounded-full overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/400x400/5C0A1B/F5D77F?text=Aarav+Sharma'"
+                                     alt="Aarav Sharma" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                        </div>
+                        <span class="inline-block px-4 py-1 rounded-full bg-maroon/10 text-maroon font-cinzel text-xs tracking-widest uppercase font-semibold mb-2">The Groom</span>
+                        <h3 class="font-vibes text-4xl sm:text-5xl text-maroon mb-2">Aarav Sharma</h3>
+                        <p class="text-sm font-medium text-gold-dark mb-4">S/o Smt. Sunita &amp; Shri Rajesh Sharma</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            An architect by profession and a classical music lover at heart. Aarav believes in timeless traditions, warm family bonds, and building a life filled with laughter and grace.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Center Golden Kalash / Heart Emblem -->
+                <div class="lg:col-span-1 flex flex-col items-center justify-center py-2 reveal reveal-zoom">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-maroon to-maroon-dark border-2 border-gold flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8 text-gold-light" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="font-cinzel text-xs text-maroon font-bold tracking-widest uppercase mt-2">Weds</span>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="lg:col-span-5 reveal reveal-right">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-xl royal-card-hover text-center group">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-6 rounded-full p-2 border-2 border-gold/70 shadow-lg overflow-hidden">
+                            <div class="w-full h-full rounded-full overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/400x400/7B1126/F5D77F?text=Ananya+Verma'"
+                                     alt="Ananya Verma" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                        </div>
+                        <span class="inline-block px-4 py-1 rounded-full bg-maroon/10 text-maroon font-cinzel text-xs tracking-widest uppercase font-semibold mb-2">The Bride</span>
+                        <h3 class="font-vibes text-4xl sm:text-5xl text-maroon mb-2">Ananya Verma</h3>
+                        <p class="text-sm font-medium text-gold-dark mb-4">D/o Smt. Meera &amp; Shri Vikram Verma</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            A passionate interior designer with a love for Jaipur's royal heritage and vibrant art. Ananya brings warmth, elegance, and endless joy to everyone around her.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. WEDDING VIDEOS SECTION ==================== -->
+    <section id="videos" class="py-20 md:py-28 px-4 bg-gradient-to-b from-maroon-dark via-maroon to-maroon-dark text-ivory relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal reveal-up">
+                <p class="font-cinzel text-gold-light text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Cinematic Moments</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient">Pre-Wedding &amp; Teaser Videos</h2>
+                <p class="text-ivory/75 text-sm sm:text-base max-w-xl mx-auto mt-3">
+                    Relive our magical journey and get a glimpse of the grand celebrations ahead. Click any video to watch in full screen.
+                </p>
+            </div>
+
+            <!-- 3 Interactive Video Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Video Card 1 -->
+                <div class="reveal reveal-up group cursor-pointer bg-maroon-dark/70 rounded-3xl overflow-hidden border border-gold/40 shadow-2xl royal-card-hover"
+                     onclick="openVideoModal('Save The Date Teaser', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4')">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <video muted loop playsinline preload="metadata"
+                               poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-85 group-hover:opacity-100"
+                               onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                        </video>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-maroon-dark/30 group-hover:bg-maroon-dark/10 transition-colors">
+                            <div class="w-16 h-16 rounded-full bg-gold/90 text-maroon-dark flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.8)] transition-transform duration-300 group-hover:scale-110">
+                                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-maroon/90 border border-gold/50 text-gold-light text-xs font-medium">01:15</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Official Invite</p>
+                        <h3 class="font-cinzel text-xl font-bold text-ivory group-hover:text-gold-light transition-colors">Save The Date Teaser</h3>
+                        <p class="text-ivory/70 text-sm mt-2">A royal glimpse into our upcoming wedding festivities in the Pink City.</p>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="reveal reveal-up group cursor-pointer bg-maroon-dark/70 rounded-3xl overflow-hidden border border-gold/40 shadow-2xl royal-card-hover"
+                     onclick="openVideoModal('Pre-Wedding Shoot Highlights', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4')">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <video muted loop playsinline preload="metadata"
+                               poster="https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=800&q=80"
+                               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-85 group-hover:opacity-100"
+                               onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 flex items-center justify-center bg-maroon-dark/30 group-hover:bg-maroon-dark/10 transition-colors">
+                            <div class="w-16 h-16 rounded-full bg-gold/90 text-maroon-dark flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.8)] transition-transform duration-300 group-hover:scale-110">
+                                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-maroon/90 border border-gold/50 text-gold-light text-xs font-medium">02:30</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Udaipur &amp; Jaipur</p>
+                        <h3 class="font-cinzel text-xl font-bold text-ivory group-hover:text-gold-light transition-colors">Pre-Wedding Highlights</h3>
+                        <p class="text-ivory/70 text-sm mt-2">Golden sunsets, palace courtyards, and candid moments of Aarav &amp; Ananya.</p>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="reveal reveal-up group cursor-pointer bg-maroon-dark/70 rounded-3xl overflow-hidden border border-gold/40 shadow-2xl royal-card-hover"
+                     onclick="openVideoModal('Sangeet Night Promo', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4')">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <video muted loop playsinline preload="metadata"
+                               poster="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+                               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-85 group-hover:opacity-100"
+                               onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 flex items-center justify-center bg-maroon-dark/30 group-hover:bg-maroon-dark/10 transition-colors">
+                            <div class="w-16 h-16 rounded-full bg-gold/90 text-maroon-dark flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.8)] transition-transform duration-300 group-hover:scale-110">
+                                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-maroon/90 border border-gold/50 text-gold-light text-xs font-medium">01:45</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Dance &amp; Music</p>
+                        <h3 class="font-cinzel text-xl font-bold text-ivory group-hover:text-gold-light transition-colors">Sangeet Promo</h3>
+                        <p class="text-ivory/70 text-sm mt-2">Get your dancing shoes ready for a starry night of Bollywood beats &amp; family performances!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. WEDDING EVENTS (SHUBH KARYAKRAM) ==================== -->
+    <section id="events" class="py-20 md:py-28 px-4 mandala-bg">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal reveal-up">
+                <p class="font-cinzel text-gold-dark text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Wedding Itinerary</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-maroon">Shubh Karyakram</h2>
+                <div class="flex items-center justify-center space-x-3 mt-4">
+                    <span class="h-[1px] w-16 bg-gold"></span>
+                    <span class="text-gold text-xl">✦</span>
+                    <span class="h-[1px] w-16 bg-gold"></span>
+                </div>
+            </div>
+
+            <!-- 4 Event Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Event 1: Haldi -->
+                <div class="reveal reveal-up bg-white rounded-3xl p-7 sm:p-8 border border-gold/40 shadow-lg royal-card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-400/15 rounded-bl-full"></div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            🌼
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-amber-600">12 Feb 2027 • 10:00 AM</span>
+                            <h3 class="font-cinzel text-2xl font-bold text-maroon mt-1">Haldi Ceremony</h3>
+                            <p class="text-gray-600 text-sm mt-2 leading-relaxed">
+                                A vibrant morning of turmeric, marigold petals, folk songs, and playful blessings to kick off the celebrations.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gold/20 flex flex-wrap gap-3 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-full bg-ivory-dark text-maroon">📍 Courtyard Lawn</span>
+                                <span class="px-3 py-1.5 rounded-full bg-yellow-100 text-amber-800">👗 Dress Code: Shades of Yellow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2: Mehendi & Sangeet -->
+                <div class="reveal reveal-up bg-white rounded-3xl p-7 sm:p-8 border border-gold/40 shadow-lg royal-card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full"></div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            🎶
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-700">13 Feb 2027 • 6:30 PM</span>
+                            <h3 class="font-cinzel text-2xl font-bold text-maroon mt-1">Mehendi &amp; Sangeet Night</h3>
+                            <p class="text-gray-600 text-sm mt-2 leading-relaxed">
+                                Intricate henna artistry followed by an electrifying evening of music, dance performances, and royal dining.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gold/20 flex flex-wrap gap-3 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-full bg-ivory-dark text-maroon">📍 Darbar Hall</span>
+                                <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800">👗 Dress Code: Indo-Western</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3: Baraat & Varmala -->
+                <div class="reveal reveal-up bg-white rounded-3xl p-7 sm:p-8 border border-gold/40 shadow-lg royal-card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-maroon/10 rounded-bl-full"></div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon to-maroon-light text-gold-light flex items-center justify-center text-2xl shadow-md shrink-0">
+                            👑
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-maroon-light">14 Feb 2027 • 7:00 PM</span>
+                            <h3 class="font-cinzel text-2xl font-bold text-maroon mt-1">Baraat Swagat &amp; Varmala</h3>
+                            <p class="text-gray-600 text-sm mt-2 leading-relaxed">
+                                Welcome the grand royal procession with dhol, shehnai, and fireworks, followed by the magical exchange of garlands.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gold/20 flex flex-wrap gap-3 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-full bg-ivory-dark text-maroon">📍 Main Palace Gate</span>
+                                <span class="px-3 py-1.5 rounded-full bg-rose-100 text-maroon">👗 Dress Code: Royal Ethnic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 4: Shubh Pheras & Reception -->
+                <div class="reveal reveal-up bg-white rounded-3xl p-7 sm:p-8 border border-gold/40 shadow-lg royal-card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gold/15 rounded-bl-full"></div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-dark to-gold text-maroon-dark flex items-center justify-center text-2xl shadow-md shrink-0">
+                            🔥
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-gold-dark">14 Feb 2027 • 9:30 PM</span>
+                            <h3 class="font-cinzel text-2xl font-bold text-maroon mt-1">Shubh Pheras &amp; Reception</h3>
+                            <p class="text-gray-600 text-sm mt-2 leading-relaxed">
+                                Sacred Vedic vows around the holy fire under a floral mandap, accompanied by a grand royal banquet dinner.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gold/20 flex flex-wrap gap-3 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-full bg-ivory-dark text-maroon">📍 Royal Mandap</span>
+                                <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">✨ Blessings &amp; Dinner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. PHOTO GALLERY ==================== -->
+    <section id="gallery" class="py-20 md:py-28 px-4 bg-ivory-dark/70">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-14 reveal reveal-up">
+                <p class="font-cinzel text-gold-dark text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Captured Memories</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-maroon">Photo Gallery</h2>
+                <p class="text-gray-600 text-sm mt-3">Click any photo to view in full screen</p>
+            </div>
+
+            <!-- 6-Photo Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Photo 1 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Royal Engagement Portrait')">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/5C0A1B/F5D77F?text=Royal+Engagement'"
+                         alt="Royal Engagement Portrait"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Royal Engagement Portrait</p>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Sacred Bridal Mehendi')">
+                    <img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/7B1126/F5D77F?text=Bridal+Mehendi'"
+                         alt="Sacred Bridal Mehendi"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Sacred Bridal Mehendi</p>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Palace Courtyard Lights')">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/3D0510/F5D77F?text=Palace+Lights'"
+                         alt="Palace Courtyard Lights"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Palace Courtyard Lights</p>
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Traditional Rituals')">
+                    <img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/5C0A1B/F5D77F?text=Traditional+Rituals'"
+                         alt="Traditional Rituals"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Traditional Rituals</p>
+                    </div>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Sangeet Celebration')">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/7B1126/F5D77F?text=Sangeet+Night'"
+                         alt="Sangeet Celebration"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Sangeet Celebration</p>
+                    </div>
+                </div>
+
+                <!-- Photo 6 -->
+                <div class="reveal reveal-zoom group relative rounded-3xl overflow-hidden shadow-lg border border-gold/30 cursor-pointer aspect-[4/3]"
+                     onclick="openImageModal(this.querySelector('img').src, 'Forever Together')">
+                    <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/3D0510/F5D77F?text=Forever+Together'"
+                         alt="Forever Together"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                        <p class="text-gold-light font-cinzel text-sm font-semibold tracking-wider">Forever Together</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. VENUE & DIRECTIONS ==================== -->
+    <section id="venue" class="py-20 md:py-28 px-4 mandala-bg">
+        <div class="max-w-4xl mx-auto reveal reveal-up">
+            <div class="bg-gradient-to-br from-maroon-dark via-maroon to-maroon-light rounded-3xl p-8 sm:p-12 border-2 border-gold/60 shadow-2xl text-ivory text-center relative overflow-hidden">
+                <p class="font-cinzel text-gold-light text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Wedding Destination</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-gold-gradient mb-4">The Royal Rajwada Palace</h2>
+                <p class="text-ivory/85 text-base sm:text-lg max-w-xl mx-auto mb-6">
+                    Amer Road, Near Jal Mahal, Jaipur, Rajasthan - 302002
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8 text-sm">
+                    <div class="bg-maroon-dark/50 rounded-2xl p-4 border border-gold/30">
+                        <p class="text-gold-light font-semibold mb-1">📅 Dates</p>
+                        <p class="text-ivory/80">12 – 14 Feb 2027</p>
+                    </div>
+                    <div class="bg-maroon-dark/50 rounded-2xl p-4 border border-gold/30">
+                        <p class="text-gold-light font-semibold mb-1">📞 Family Contact</p>
+                        <p class="text-ivory/80">+91 98290 12345</p>
+                    </div>
+                    <div class="bg-maroon-dark/50 rounded-2xl p-4 border border-gold/30">
+                        <p class="text-gold-light font-semibold mb-1">✈️ Nearest Airport</p>
+                        <p class="text-ivory/80">Jaipur Intl (16 km)</p>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Amer+Road+Jaipur+Rajasthan" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center space-x-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-dark font-semibold tracking-wider uppercase text-sm shadow-xl hover:scale-105 transition-transform">
+                    <span>📍 Open in Google Maps</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. INTERACTIVE RSVP & BLESSINGS WALL ==================== -->
+    <section id="rsvp" class="py-20 md:py-28 px-4 bg-ivory-dark/60">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal reveal-up">
+                <p class="font-cinzel text-gold-dark text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-2">Be Our Honoured Guest</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-maroon">RSVP &amp; Blessings</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-3">Kindly confirm your presence and leave a heartfelt blessing for the couple.</p>
+            </div>
+
+            <!-- RSVP Form Card -->
+            <div class="reveal reveal-up bg-white rounded-3xl p-6 sm:p-10 border border-gold/40 shadow-xl mb-14">
+                <form id="rsvp-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="guest-name" class="block text-sm font-medium text-maroon mb-1.5">Full Name *</label>
+                            <input type="text" id="guest-name" required placeholder="e.g., Rohit Malhotra"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-ivory/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold text-sm">
+                        </div>
+                        <div>
+                            <label for="guest-contact" class="block text-sm font-medium text-maroon mb-1.5">Phone / Email *</label>
+                            <input type="text" id="guest-contact" required placeholder="e.g., +91 98765 43210"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-ivory/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="guest-count" class="block text-sm font-medium text-maroon mb-1.5">Number of Guests</label>
+                            <select id="guest-count" class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-ivory/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5+">5+ Family Members</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-maroon mb-1.5">Events Attending</label>
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <label class="inline-flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="Haldi" checked class="accent-maroon rounded w-4 h-4"> <span>Haldi</span>
+                                </label>
+                                <label class="inline-flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="Sangeet" checked class="accent-maroon rounded w-4 h-4"> <span>Sangeet</span>
+                                </label>
+                                <label class="inline-flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="Wedding" checked class="accent-maroon rounded w-4 h-4"> <span>Wedding &amp; Reception</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guest-message" class="block text-sm font-medium text-maroon mb-1.5">Your Blessing / Wish *</label>
+                        <textarea id="guest-message" rows="3" required placeholder="Write your warm wishes for Aarav & Ananya..."
+                                  class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-ivory/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm"></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit"
+                                class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-maroon via-maroon-light to-maroon text-gold-light border border-gold/60 font-semibold tracking-wider uppercase text-sm shadow-lg hover:scale-105 transition-transform">
+                            Confirm RSVP &amp; Post Blessing
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Live Blessings & Wishes Wall -->
+            <div class="reveal reveal-up">
+                <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-maroon text-center mb-8">Blessings &amp; Wishes Wall</h3>
+                <div id="wishes-wall" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pre-populated Wishes -->
+                    <div class="bg-white rounded-2xl p-6 border border-gold/30 shadow-md">
+                        <p class="text-gray-700 text-sm italic leading-relaxed">"May Lord Ganesha bless Aarav &amp; Ananya with a lifetime of happiness, prosperity, and togetherness!"</p>
+                        <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                            <span class="font-cinzel text-sm font-bold text-maroon">Dr. Suresh &amp; Kavita Gupta</span>
+                            <span class="text-xs text-gold-dark">Attending All</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gold/30 shadow-md">
+                        <p class="text-gray-700 text-sm italic leading-relaxed">"Super excited for the Sangeet night in Jaipur! Wishing you both endless love and laughter."</p>
+                        <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                            <span class="font-cinzel text-sm font-bold text-maroon">Priya &amp; Rohan Kapoor</span>
+                            <span class="text-xs text-gold-dark">2 Guests</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gold/30 shadow-md">
+                        <p class="text-gray-700 text-sm italic leading-relaxed">"A match truly made in heaven. Heartiest congratulations to both Sharma &amp; Verma families!"</p>
+                        <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                            <span class="font-cinzel text-sm font-bold text-maroon">Neha Joshi</span>
+                            <span class="text-xs text-gold-dark">Wedding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-maroon-dark text-ivory py-14 px-4 border-t border-gold/40 text-center relative">
+        <div class="max-w-4xl mx-auto">
+            <p class="font-vibes text-4xl sm:text-5xl text-gold-gradient mb-3">Aarav &amp; Ananya</p>
+            <p class="font-cinzel text-sm sm:text-base tracking-widest text-gold-light uppercase mb-4">
+                With Best Compliments from Sharma &amp; Verma Families
+            </p>
+            <div class="flex items-center justify-center space-x-3 my-5">
+                <span class="h-[1px] w-16 bg-gold/50"></span>
+                <span class="text-gold text-sm">❖</span>
+                <span class="h-[1px] w-16 bg-gold/50"></span>
+            </div>
+            <p class="text-ivory/60 text-xs mb-6">14 February 2027 • The Royal Rajwada Palace, Jaipur</p>
+            
+            <a href="#home" class="inline-flex items-center space-x-2 px-5 py-2 rounded-full border border-gold/50 text-gold-light hover:bg-gold/15 text-xs uppercase tracking-widest transition-colors">
+                <span>↑ Back to Top</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== VIDEO LIGHTBOX MODAL ==================== -->
+    <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeVideoModal()">
+        <div class="relative w-full max-w-4xl bg-maroon-dark rounded-3xl overflow-hidden border border-gold/60 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gold/30">
+                <h3 id="video-modal-title" class="font-cinzel text-lg sm:text-xl text-gold-light font-bold">Video Title</h3>
+                <button onclick="closeVideoModal()" class="text-ivory hover:text-gold-light text-2xl leading-none p-1">&times;</button>
+            </div>
+            <div class="bg-black aspect-video">
+                <video id="modal-video-player" controls class="w-full h-full">
+                    <source id="modal-video-src" src="" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+    <div id="image-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeImageModal()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="self-end mb-3 text-ivory hover:text-gold-light text-3xl leading-none px-3 py-1">&times;</button>
+            <img id="modal-img" src="" alt="Gallery Preview" class="max-h-[80vh] w-auto rounded-2xl border-2 border-gold/60 shadow-2xl object-contain">
+            <p id="modal-img-caption" class="font-cinzel text-gold-light text-base sm:text-lg mt-4 tracking-wider"></p>
+        </div>
+    </div>
+
+    <!-- ==================== ROYAL TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] transform translate-y-24 opacity-0 transition-all duration-500 bg-maroon-dark border border-gold text-ivory px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3 max-w-sm">
+        <span class="text-2xl">✨</span>
+        <div>
+            <p class="font-cinzel text-sm font-bold text-gold-light">Dhanyavaad!</p>
+            <p id="toast-msg" class="text-xs text-ivory/85">Your RSVP &amp; blessing have been added.</p>
+        </div>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Floating Marigold Petals & Golden Sparkles in Hero
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const items = ['🌼', '✨', '🌸', '✦'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'petal';
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                el.style.color = '#F5D77F';
+                container.appendChild(el);
+            }
+        }
+        createPetals();
+
+        // 3. Real-Time Countdown Timer to Feb 14, 2027 19:00:00 IST
+        const weddingDate = new Date('February 14, 2027 19:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 4. IntersectionObserver Scroll-Reveal Animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Video Lightbox Modal Controls
+        const videoModal = document.getElementById('video-modal');
+        const videoPlayer = document.getElementById('modal-video-player');
+        const videoSrc = document.getElementById('modal-video-src');
+        const videoTitle = document.getElementById('video-modal-title');
+
+        function openVideoModal(title, src) {
+            videoTitle.textContent = title;
+            videoSrc.src = src;
+            videoPlayer.load();
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            videoPlayer.play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            videoPlayer.pause();
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+        }
+
+        // 6. Image Lightbox Modal Controls
+        const imageModal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalCaption = document.getElementById('modal-img-caption');
+
+        function openImageModal(src, caption) {
+            modalImg.src = src;
+            modalCaption.textContent = caption;
+            imageModal.classList.remove('hidden');
+            imageModal.classList.add('flex');
+        }
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+            imageModal.classList.remove('flex');
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+                closeImageModal();
+            }
+        });
+
+        // 7. Interactive RSVP Form & Live Blessings Wall
+        const rsvpForm = document.getElementById('rsvp-form');
+        const wishesWall = document.getElementById('wishes-wall');
+        const toast = document.getElementById('toast');
+
+        function showToast(message) {
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        rsvpForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('guest-name').value.trim();
+            const count = document.getElementById('guest-count').value;
+            const message = document.getElementById('guest-message').value.trim();
+
+            if (!name || !message) return;
+
+            // Create new wish card safely
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl p-6 border-2 border-gold shadow-lg transition-all duration-500';
+            
+            const quote = document.createElement('p');
+            quote.className = 'text-gray-700 text-sm italic leading-relaxed';
+            quote.textContent = `"${message}"`;
+
+            const footer = document.createElement('div');
+            footer.className = 'mt-4 pt-3 border-t border-gold/20 flex items-center justify-between';
+
+            const author = document.createElement('span');
+            author.className = 'font-cinzel text-sm font-bold text-maroon';
+            author.textContent = name;
+
+            const badge = document.createElement('span');
+            badge.className = 'text-xs text-gold-dark font-medium';
+            badge.textContent = `${count} ${count === '1' ? 'Guest' : 'Guests'}`;
+
+            footer.appendChild(author);
+            footer.appendChild(badge);
+            card.appendChild(quote);
+            card.appendChild(footer);
+
+            // Prepend to Wishes Wall
+            wishesWall.prepend(card);
+
+            // Reset form & show Royal Toast
+            rsvpForm.reset();
+            showToast(`Thank you, ${name}! Your blessing is now live on the wall.`);
+        });
+    </script>
+</body>
+</html>
